@@ -2059,6 +2059,19 @@ const DemoManager = {
     document.getElementById('btn-close-demo-info')?.addEventListener('click', () => {
       document.getElementById('demo-info-modal')?.classList.add('hidden');
     });
+
+    // Cheatcode: Reset timer with 'R' key
+    document.addEventListener('keydown', (e) => {
+      // Don't trigger if typing in a text field
+      const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable;
+      
+      // Reset only if not typing, key is 'R', and timer has NOT expired
+      if (!isTyping && (e.key === 'r' || e.key === 'R') && this.timeLeft > 0) {
+        this.timeLeft = this.TIME_LIMIT;
+        this.updateDisplay();
+        this.saveState();
+      }
+    });
   },
 
   loadState() {
